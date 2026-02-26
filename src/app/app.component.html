@@ -1,228 +1,31 @@
-<nav class="navbar">
-  <div class="logo">AYUSH.</div>
-  <div class="nav-links">
-    <a (click)="goToSlide(0)" [class.active]="currentSlide === 0" style="cursor: pointer;">~/$</a>
-    <a (click)="goToSlide(1)" [class.active]="currentSlide === 1" style="cursor: pointer;">Specs</a>
-    <a (click)="goToSlide(2)" [class.active]="currentSlide === 2" style="cursor: pointer;">Modules</a>
-    <a (click)="goToSlide(3)" [class.active]="currentSlide === 3" style="cursor: pointer;">Contact.sh</a>
-  </div>
-  <div class="nav-toggle">
-    <div class="bar"></div>
-    <div class="bar"></div>
-  </div>
-</nav>
+<app-navbar></app-navbar>
 
-<div class="slide-container" [style.transform]="'translateY(-' + currentSlide * 100 + 'vh)'">
+<div class="slide-container" [style.transform]="'translateY(-' + slideService.currentSlide() * 100 + 'vh)'">
   <!-- Hero Section -->
-  <section class="slide" [class.active]="currentSlide === 0" id="hero">
-    <div class="slide-content">
-      <div class="hero-text">
-        <span class="greeting">System initialized. User:</span>
-        <h1 class="glitch" data-text="Ayush Bhashkar">Ayush <br /><span class="highlight">Bhashkar</span></h1>
-        <h2 class="sub-headline">Systems Architect & Full-Stack Developer</h2>
-        <p class="subtitle">Building at the intersection of low-level performance and high-level design.</p>
-        <div class="cta-group">
-          <a (click)="goToSlide(2)" class="btn primary-btn" style="cursor: pointer;">[View My Work]</a>
-          <a (click)="goToSlide(1)" class="btn secondary-btn" style="cursor: pointer;">[Read the Docs]</a>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <!-- 3D CSS CPU/Cube Representation -->
-        <div class="scene">
-          <div class="cube">
-            <div class="cube-face cube-front">
-              <div class="cpu-core"></div>
-              <div class="cpu-text">X86_64</div>
-            </div>
-            <div class="cube-face cube-back"></div>
-            <div class="cube-face cube-right">
-              <div class="pins"></div>
-            </div>
-            <div class="cube-face cube-left">
-              <div class="pins"></div>
-            </div>
-            <div class="cube-face cube-top"></div>
-            <div class="cube-face cube-bottom"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="scroll-indicator">
-      <span>Scroll / Execute</span>
-      <div class="mouse">
-        <div class="wheel"></div>
-      </div>
-    </div>
+  <section class="slide" [class.active]="slideService.currentSlide() === 0" id="hero">
+    <app-hero></app-hero>
   </section>
 
   <!-- About Section -->
-  <section class="slide" [class.active]="currentSlide === 1" id="about">
-    <div class="slide-content dual-col">
-      <div class="col left-col">
-        <h2 class="section-title">System <span class="highlight">Specs</span></h2>
-        <p class="body-text">I’m an Integrated M.Tech Cyber Security student at VIT Bhopal with a passion
-          for understanding how things work from the metal up. Whether it’s optimizing a C++ compression
-          algorithm or architecting a reactive Angular dashboard, I thrive on technical complexity.</p>
-
-        <!-- 3D Terminal Representation -->
-        <div class="terminal-container floating">
-          <div class="terminal-header">
-            <div class="term-dots">
-              <span class="term-dot close"></span>
-              <span class="term-dot min"></span>
-              <span class="term-dot max"></span>
-            </div>
-            <div class="term-title">ayush&#64;kernel: ~/stack</div>
-          </div>
-          <div class="terminal-body font-mono">
-            <div class="term-line">
-              <span class="prompt">ayush&#64;kernel:~$</span> <span class="cmd">cat low-level.txt</span>
-            </div>
-            <div class="term-output highlight-text">
-              C, C++, Rust (Learning), Linux Kernel, x86 Assembly
-            </div>
-
-            <div class="term-line">
-              <span class="prompt">ayush&#64;kernel:~$</span> <span class="cmd">cat web-level.txt</span>
-            </div>
-            <div class="term-output highlight-text">
-              Angular, React, Node.js, TypeScript, Tailwind CSS
-            </div>
-
-            <div class="term-line">
-              <span class="prompt">ayush&#64;kernel:~$</span> <span class="cmd">ls -l tools/</span>
-            </div>
-            <div class="term-output highlight-text">
-              drwxr-xr-x 2 root root 4096 Neovim (Core Editor)<br>
-              -rwxr-xr-x 1 root root 1024 Git<br>
-              drwxr-xr-x 4 root root 4096 Docker<br>
-              -rwxr-xr-x 1 root root 2048 GDB
-            </div>
-            <div class="term-cursor">_</div>
-          </div>
-        </div>
-      </div>
-      <div class="col right-col">
-        <div class="hacker-art">
-          <pre class="font-mono art-glow">
-   _____  _____________
-  /  _  \ \____ \____ \
- /  /_\  \  |  _/  |  /
-/    |    \ |   \  |   \
-\____|__  / |___/  |___/
-        \/
-        SYS_VER: 1.0.0
-        KERNEL: CUSTOM
-        STATUS: ONLINE
-                    </pre>
-        </div>
-      </div>
-    </div>
+  <section class="slide" [class.active]="slideService.currentSlide() === 1" id="about">
+    <app-about></app-about>
   </section>
 
   <!-- Projects Section -->
-  <section class="slide" [class.active]="currentSlide === 2" id="projects">
-    <div class="slide-content">
-      <h2 class="section-title text-center">Featured <span class="highlight">Modules</span></h2>
-
-      <div class="projects-grid four-col">
-        <!-- Project 1 -->
-        <div class="project-card 3d-card">
-          <div class="project-content">
-            <div class="tech-tag">C++ • Systems</div>
-            <h3>Tombstone Compression (.tcs)</h3>
-            <p>A custom high-performance image compression tool built in C++. Focused on maximizing data
-              density and understanding binary structures.</p>
-            <a style="cursor: pointer" class="project-link">[Execute] →</a>
-          </div>
-        </div>
-
-        <!-- Project 2 -->
-        <div class="project-card 3d-card">
-          <div class="project-content">
-            <div class="tech-tag">React • Vite • Tailwind</div>
-            <h3>NASA Hackathon UI</h3>
-            <p>A high-performance data visualization dashboard built for space-themed data analysis.
-              Engineered for speed and responsiveness.</p>
-            <a style="cursor: pointer" class="project-link">[Execute] →</a>
-          </div>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="project-card 3d-card">
-          <div class="project-content">
-            <div class="tech-tag">Kernel • Shell Scripting</div>
-            <h3>Minimalist Linux OS</h3>
-            <p>A stripped-down, security-focused Linux distribution customized for high-integrity
-              environments with an exam/proctoring focus.</p>
-            <a style="cursor: pointer" class="project-link">[Execute] →</a>
-          </div>
-        </div>
-
-        <!-- Project 4 -->
-        <div class="project-card 3d-card">
-          <div class="project-content">
-            <div class="tech-tag">Documentation • Video</div>
-            <h3>"ScrewDriver" Docs</h3>
-            <p>A digital journey documenting my exploration into the depths of computer science—from OS
-              internals to web assembly.</p>
-            <a style="cursor: pointer" class="project-link">[Watch] →</a>
-          </div>
-        </div>
-      </div>
-    </div>
+  <section class="slide" [class.active]="slideService.currentSlide() === 2" id="projects">
+    <app-projects></app-projects>
   </section>
 
   <!-- Contact Section -->
-  <section class="slide" [class.active]="currentSlide === 3" id="contact">
-    <div class="slide-content text-center">
-      <div class="terminal-container large-term inline-block">
-        <div class="terminal-header">
-          <div class="term-dots">
-            <span class="term-dot close"></span>
-            <span class="term-dot min"></span>
-            <span class="term-dot max"></span>
-          </div>
-          <div class="term-title">contact.sh</div>
-        </div>
-        <div class="terminal-body font-mono text-left">
-          <div class="term-line">
-            <span class="prompt">ayush&#64;kernel:~$</span> <span class="cmd">./initiate_connection.sh</span>
-          </div>
-          <div class="term-output">
-            > establishing secure channel... OK<br>
-            > waiting for target connection...
-          </div>
-          <br>
-          <ul class="contact-list">
-            <li><span class="key">EMAIL:</span> <a href="mailto:iiser.ayush&#64;gmail.com"
-                class="val email-hover">iiser.ayush&#64;gmail.com</a></li>
-            <li><span class="key">GITHUB:</span> <a href="https://github.com/CAPTAIN-BLACTRACT"
-                class="val">github.com/CAPTAIN-BLACTRACT</a> <span class="comment"># 900+ Codeforces
-                logic</span></li>
-            <li><span class="key">TWITTER:</span> <a href="https://twitter.com/iiser_ayush"
-                class="val">&#64;iiser_ayush</a>
-            </li>
-            <li><span class="key">LINKEDIN:</span> <a href="https://linkedin.com/in/ayushbhashkar" class="val">Ayush
-                Bhashkar</a></li>
-            <li><span class="key">YOUTUBE:</span> <a style="cursor: pointer;" class="val">ScrewDriver</a> <span
-                class="comment"># Documenting the build</span></li>
-          </ul>
-          <div class="term-line mt-4">
-            <span class="prompt">ayush&#64;kernel:~$</span> <span class="term-cursor">_</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <footer class="footer font-mono">
-      <p>EOF. &copy; 2026 Ayush Bhashkar.</p>
-    </footer>
+  <section class="slide" [class.active]="slideService.currentSlide() === 3" id="contact">
+    <app-contact></app-contact>
   </section>
 </div>
 
 <!-- Navigation Dots for Slides -->
 <div class="slide-nav">
-  <div class="dot" *ngFor="let slide of slides; let i = index" [class.active]="currentSlide === i"
-    (click)="goToSlide(i)">
+  @for (slide of slideService.slides(); track $index) {
+  <div class="dot" [class.active]="slideService.currentSlide() === $index" (click)="slideService.goToSlide($index)">
   </div>
+  }
 </div>

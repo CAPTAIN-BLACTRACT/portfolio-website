@@ -1,0 +1,17 @@
+<nav class="navbar">
+    <div class="logo">AYUSH.</div>
+    <div class="nav-links">
+        <a (click)="slideService.goToSlide(0)" [class.active]="slideService.currentSlide() === 0"
+            style="cursor: pointer;">~/$</a>
+        <a (click)="slideService.goToSlide(1)" [class.active]="slideService.currentSlide() === 1"
+            style="cursor: pointer;">Specs</a>
+        <a (click)="slideService.goToSlide(2)" [class.active]="slideService.currentSlide() === 2"
+            style="cursor: pointer;">Modules</a>
+        <a (click)="slideService.goToSlide(3)" [class.active]="slideService.currentSlide() === 3"
+            style="cursor: pointer;">Contact.sh</a>
+    </div>
+    <div class="nav-toggle">
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </div>
+</nav>
