@@ -12,21 +12,27 @@
     </div>
     <div class="hero-visual">
         <!-- 3D CSS CPU/Cube Representation -->
-        <div class="scene">
-            <div class="cube">
-                <div class="cube-face cube-front">
-                    <div class="cpu-core"></div>
-                    <div class="cpu-text">X86_64</div>
+        <div class="cpu-scene">
+            <div class="cpu-model">
+                <div class="cpu-layer pins-layer"></div>
+                <div class="cpu-layer pcb-layer">
+                    <div class="trace left"></div>
+                    <div class="trace right"></div>
+                    <div class="trace top"></div>
+                    <div class="trace bottom"></div>
                 </div>
-                <div class="cube-face cube-back"></div>
-                <div class="cube-face cube-right">
-                    <div class="pins"></div>
+                <div class="cpu-layer core-layer">
+                    <div class="core-inner">
+                        <div class="core-glow"></div>
+                        <span class="core-text">x64</span>
+                    </div>
                 </div>
-                <div class="cube-face cube-left">
-                    <div class="pins"></div>
+                <div class="cpu-layer lid-layer">
+                    <div class="lid-inner">
+                        <span class="lid-logo">AYUSH</span>
+                        <span class="lid-model">SYS-ARCH-9900K</span>
+                    </div>
                 </div>
-                <div class="cube-face cube-top"></div>
-                <div class="cube-face cube-bottom"></div>
             </div>
         </div>
     </div>

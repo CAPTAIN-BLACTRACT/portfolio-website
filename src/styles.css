@@ -232,108 +232,248 @@ h4,
     transform: translateY(-2px);
 }
 
-/* 3D CPU Cube in Hero */
+/* Fantastic 3D CPU Diagram in Hero */
 .hero-visual {
     position: absolute;
     top: 50%;
-    right: 10%;
+    right: 5%;
     transform: translateY(-50%);
-    width: 300px;
-    height: 300px;
-    z-index: 0;
-    pointer-events: none;
-    perspective: 1000px;
+    width: 400px;
+    height: 400px;
+    z-index: 10;
+    perspective: 1200px;
+    pointer-events: auto;
+    /* enable hover */
 }
 
-.scene {
+.cpu-scene {
     width: 100%;
     height: 100%;
-    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     transform-style: preserve-3d;
-    animation: rotateCPU 20s infinite linear;
+    animation: float-cpu 6s ease-in-out infinite alternate;
 }
 
-.cube {
-    width: 150px;
-    height: 150px;
+.cpu-model {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    transform-style: preserve-3d;
+    transform: rotateX(60deg) rotateZ(45deg);
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes float-cpu {
+    0% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(10px);
+    }
+}
+
+/* Hover effect on container: explode layers and tilt */
+.hero-visual:hover .cpu-model {
+    transform: rotateX(40deg) rotateY(0deg) rotateZ(20deg) scale(1.1);
+}
+
+.cpu-layer {
     position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.8s ease, opacity 0.8s ease;
+    border-radius: 12px;
+}
+
+/* 1. Pins Layer (Bottom Base) */
+.pins-layer {
+    background: #0a0a0f;
+    transform: translateZ(0px);
+    background-image: radial-gradient(#d4af37 2px, transparent 3px);
+    background-size: 12px 12px;
+    background-position: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 10px rgba(0, 0, 0, 0.8);
+    border: 2px solid #222;
+}
+
+.hero-visual:hover .pins-layer {
+    transform: translateZ(-50px);
+    box-shadow: 0 50px 80px rgba(0, 0, 0, 1);
+}
+
+/* 2. PCB Layer (Substrate) */
+.pcb-layer {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.5);
+    backdrop-filter: blur(8px);
+    transform: translateZ(15px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-visual:hover .pcb-layer {
+    transform: translateZ(10px);
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.2);
+}
+
+/* PCB Data Traces */
+.trace {
+    position: absolute;
+    background: var(--accent-glow);
+    opacity: 0.5;
+    box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.trace.left {
+    width: 35%;
+    height: 2px;
+    left: 0;
+    top: 30%;
+}
+
+.trace.right {
+    width: 35%;
+    height: 2px;
+    right: 0;
+    bottom: 30%;
+}
+
+.trace.top {
+    height: 35%;
+    width: 2px;
+    top: 0;
+    left: 70%;
+}
+
+.trace.bottom {
+    height: 35%;
+    width: 2px;
+    bottom: 0;
+    right: 70%;
+}
+
+/* 3. Core Layer (Silicon Die) */
+.core-layer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateZ(30px);
+}
+
+.hero-visual:hover .core-layer {
+    transform: translateZ(80px);
+    /* Extrudes highly on hover */
+}
+
+.core-inner {
+    width: 90px;
+    height: 90px;
+    background: rgba(5, 5, 8, 0.95);
+    border: 2px solid var(--accent-glow);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow: inset 0 0 20px rgba(16, 185, 129, 0.5), 0 0 20px rgba(16, 185, 129, 0.4);
+}
+
+.core-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--accent-glow);
+    filter: blur(25px);
+    opacity: 0.4;
+    animation: core-pulse 1.5s infinite alternate;
+}
+
+@keyframes core-pulse {
+    0% {
+        opacity: 0.3;
+        transform: scale(0.9);
+    }
+
+    100% {
+        opacity: 0.8;
+        transform: scale(1.15);
+    }
+}
+
+.core-text {
+    font-family: var(--font-mono);
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.1rem;
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* 4. Lid Layer (Heat Spreader) */
+.lid-layer {
+    width: 200px;
+    height: 200px;
     top: 50%;
     left: 50%;
-    margin: -75px 0 0 -75px;
-    transform-style: preserve-3d;
-}
-
-.cube-face {
-    position: absolute;
-    width: 150px;
-    height: 150px;
-    border: 2px solid rgba(16, 185, 129, 0.3);
-    background: rgba(16, 16, 22, 0.8);
+    margin-top: -100px;
+    margin-left: -100px;
+    transform: translateZ(45px);
+    background: linear-gradient(135deg, rgba(220, 220, 230, 0.1), rgba(120, 120, 130, 0.2));
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    backdrop-filter: blur(2px);
     display: flex;
-    align-items: center;
     justify-content: center;
-    box-shadow: inset 0 0 20px rgba(16, 185, 129, 0.2);
-    backdrop-filter: blur(5px);
+    align-items: center;
+    opacity: 0;
+    /* Mostly invisible initially so core shines through */
 }
 
-.cube-front {
-    transform: rotateY(0deg) translateZ(75px);
+.hero-visual:hover .lid-layer {
+    transform: translateZ(160px);
+    opacity: 0.95;
+    /* Becomes solid metal cover on hover */
+    background: linear-gradient(135deg, rgba(30, 30, 40, 0.85), rgba(10, 10, 15, 0.95));
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), inset 0 0 2px rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
 }
 
-.cube-back {
-    transform: rotateY(180deg) translateZ(75px);
+.lid-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: rotateZ(-20deg);
+    /* Counter-rotate inner text to stay horizontal when chip tilts on hover */
+    opacity: 0;
+    transition: opacity 0.5s ease;
 }
 
-.cube-right {
-    transform: rotateY(90deg) translateZ(75px);
+.hero-visual:hover .lid-inner {
+    opacity: 1;
+    transition-delay: 0.3s;
 }
 
-.cube-left {
-    transform: rotateY(-90deg) translateZ(75px);
+.lid-logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #e2e8f0;
+    letter-spacing: 3px;
 }
 
-.cube-top {
-    transform: rotateX(90deg) translateZ(75px);
-}
-
-.cube-bottom {
-    transform: rotateX(-90deg) translateZ(75px);
-}
-
-.cpu-core {
-    width: 80px;
-    height: 80px;
-    background: transparent;
-    border: 2px solid var(--accent-glow);
-    animation: pulse 2s infinite alternate;
-}
-
-.cpu-text {
-    position: absolute;
+.lid-model {
     font-family: var(--font-mono);
-    color: var(--accent-glow);
     font-size: 0.8rem;
-    letter-spacing: 2px;
-}
-
-@keyframes rotateCPU {
-    0% {
-        transform: rotateX(-20deg) rotateY(0deg);
-    }
-
-    100% {
-        transform: rotateX(-20deg) rotateY(360deg);
-    }
-}
-
-@keyframes pulse {
-    0% {
-        box-shadow: 0 0 5px var(--accent-glow);
-    }
-
-    100% {
-        box-shadow: 0 0 25px var(--accent-glow);
-    }
+    color: var(--accent-glow);
+    margin-top: 8px;
+    letter-spacing: 1px;
 }
 
 /* Scroll Indicator */
